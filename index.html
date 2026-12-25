@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d18">
+<title>PHISHGUARD | الوعي ضد التصيد الإلكتروني</title>
+<style>
+:root{--bg:#070b14;--panel:#0e1626;--panel2:#111d31;--line:#1d2c45;--blue:#39a9ff;--cyan:#51e0e0;--text:#eef5ff;--muted:#9aabc2;--red:#ff647c;--green:#45dfae}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#102548 0,transparent 35%),radial-gradient(ellipse at 5% 40%,#0c1b2c 0,transparent 30%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff10;position:sticky;top:0;background:#080d18dd;backdrop-filter:blur(14px);z-index:5}
+.logo{font-size:21px;font-weight:900;letter-spacing:1px;direction:ltr}.logo b{color:var(--blue)}.navlinks{display:flex;gap:25px;color:var(--muted);font-size:14px}.navlinks a:hover{color:var(--cyan)}
+.pill{border:1px solid #254568;background:#10223a;color:#8fd0ff;border-radius:30px;padding:8px 14px;font-size:12px}
+.hero{padding:90px 0 70px;display:grid;grid-template-columns:1.1fr .9fr;gap:45px;align-items:center}.eyebrow{color:var(--cyan);font-size:13px;letter-spacing:2px;font-weight:bold;direction:ltr;text-align:right}.hero h1{font-size:clamp(36px,5vw,60px);line-height:1.2;margin:18px 0}.hero h1 span{color:var(--blue);text-shadow:0 0 25px #299cff55}.hero p{color:var(--muted);max-width:590px;font-size:16px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{border:0;border-radius:12px;padding:13px 20px;font-weight:bold;cursor:pointer;font-size:14px;transition:.2s}.primary{background:linear-gradient(110deg,#238cf2,#36c5df);color:#04101e;box-shadow:0 8px 30px #168ee533}.secondary{background:#121d2f;border:1px solid var(--line);color:var(--text)}.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.visual{min-height:310px;border:1px solid #24456a;border-radius:24px;background:linear-gradient(145deg,#12243b,#0b1220);padding:24px;position:relative;overflow:hidden;box-shadow:0 20px 70px #0007}.visual:before{content:"";position:absolute;width:230px;height:230px;border:1px solid #36aaff35;border-radius:50%;top:45px;left:calc(50% - 115px);box-shadow:0 0 0 24px #36aaff08,0 0 0 50px #36aaff05}.shield{position:relative;margin:50px auto 15px;width:112px;height:130px;display:grid;place-items:center;clip-path:polygon(50% 0,94% 17%,87% 70%,50% 100%,13% 70%,6% 17%);background:linear-gradient(145deg,#37b7ff,#1262c7);color:#061324;font-size:49px;filter:drop-shadow(0 0 25px #2aaaff88)}.visual small{display:block;text-align:center;color:#9fc9ed;letter-spacing:2px;direction:ltr}.scanline{height:2px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);margin:24px 0;box-shadow:0 0 12px var(--cyan)}
+section{padding:60px 0}.section-head{text-align:center;margin-bottom:30px}.section-head h2{font-size:30px;margin:0 0 8px}.section-head p{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:linear-gradient(145deg,#101a2b,#0b1220);border:1px solid var(--line);border-radius:18px;padding:23px;transition:.25s}.card:hover{transform:translateY(-5px);border-color:#287bb5}.ico{width:44px;height:44px;border-radius:12px;background:#102b47;color:var(--cyan);display:grid;place-items:center;font-size:22px;margin-bottom:13px}.card h3{margin:0 0 8px;font-size:18px}.card p{color:var(--muted);font-size:14px;margin:0}
+.checker{background:linear-gradient(145deg,#101d30,#0b1321);border:1px solid #244568;border-radius:22px;padding:28px;max-width:820px;margin:auto}.checker label{display:block;font-weight:bold;margin-bottom:10px}.inputrow{display:flex;gap:10px}.inputrow input{flex:1;min-width:0;background:#070e19;border:1px solid #29415f;border-radius:11px;padding:14px;color:white;font-size:15px;direction:ltr;text-align:left;outline:none}.inputrow input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #299cff20}.hint{font-size:12px;color:var(--muted);margin-top:10px}.result{display:none;margin-top:20px;padding:17px;border-radius:13px;background:#0a1422;border:1px solid var(--line)}.result.show{display:block}.result h3{margin:0 0 5px}.result p{margin:0;color:var(--muted);font-size:14px}.result.danger{border-color:#713044}.result.safe{border-color:#1d6956}.result.warn{border-color:#80652b}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.step{padding:18px;border:1px solid var(--line);border-radius:15px;background:#0d1625}.num{color:var(--blue);font-weight:900;font-size:22px;direction:ltr}.step p{color:var(--muted);font-size:13px;margin:5px 0 0}
+.quizbox{max-width:760px;margin:auto;background:#101a2b;border:1px solid var(--line);padding:25px;border-radius:20px}.quizbox h3{margin-top:0}.choices{display:grid;gap:10px}.choice{background:#0a1321;color:var(--text);border:1px solid #243750;border-radius:10px;padding:12px;text-align:right;cursor:pointer}.choice:hover{border-color:var(--blue)}.feedback{margin-top:14px;color:var(--cyan);min-height:28px}
+footer{border-top:1px solid #ffffff12;padding:28px 0;color:var(--muted);font-size:13px;text-align:center}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding:60px 0}.visual{min-height:260px}.grid{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.navlinks{gap:12px;font-size:12px}.navlinks a:nth-child(3){display:none}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.navlinks{display:none}.inputrow{flex-direction:column}.inputrow .btn{width:100%}.steps{grid-template-columns:1fr 1fr}.hero h1{font-size:39px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap" style="display:flex;align-items:center;justify-content:space-between;width:92%">
+<a class="logo" href="#">PHISH<b>GUARD</b></a>
+<div class="navlinks"><a href="#learn">التعلّم</a><a href="#check">فاحص الروابط</a><a href="#tips">نصائح الحماية</a><a href="#quiz">اختبر نفسك</a></div>
+<span class="pill">CYBER AWARENESS</span>
+</div></nav>
+<main class="wrap">
+<header class="hero">
+<div>
+<div class="eyebrow">STAY ALERT • STAY PROTECTED</div>
+<h1>لا تقع في <span>الفخ الرقمي</span></h1>
+<p>تعرّف على التصيّد الإلكتروني، تعلّم كيف تكتشف الروابط والرسائل المشبوهة، واختبر معلوماتك بأسلوب تفاعلي.</p>
+<div class="actions"><a class="btn primary" href="#check">افحص رابطاً الآن ↙</a><a class="btn secondary" href="#learn">ابدأ التعلّم</a></div>
+</div>
+<div class="visual"><div class="shield">✓</div><small>YOUR DIGITAL SAFETY MATTERS</small><div class="scanline"></div><small>PHISHING AWARENESS SYSTEM</small></div>
+</header>
+
+<section id="learn">
+<div class="section-head"><h2>شنو هو التصيّد الإلكتروني؟</h2><p>Phishing هو أسلوب احتيال يهدف لخداع المستخدم حتى يكشف معلوماته الشخصية.</p></div>
+<div class="grid">
+<article class="card"><div class="ico">✉</div><h3>رسائل مزيفة</h3><p>رسائل تنتحل صفة شركة أو جهة موثوقة وتطلب منك تسجيل الدخول أو تحديث بياناتك.</p></article>
+<article class="card"><div class="ico">🔗</div><h3>روابط مشبوهة</h3><p>روابط تقود إلى صفحات مقلّدة تشبه المواقع الأصلية بهدف سرقة بيانات الدخول.</p></article>
+<article class="card"><div class="ico">⚠</div><h3>استعجال وتهديد</h3><p>رسائل تضغط عليك حتى تتصرف بسرعة، مثل ادعاء إغلاق حسابك خلال دقائق.</p></article>
+</div>
+</section>
+
+<section id="check">
+<div class="section-head"><h2>فاحص الروابط التجريبي</h2><p>أدخل رابطاً وشاهد مؤشرات الخطر التي قد يحتوي عليها.</p></div>
+<div class="checker">
+<label for="url">الرابط المراد فحصه</label>
+<div class="inputrow"><input id="url" type="text" placeholder="https://example.com" autocomplete="off" spellcheck="false"><button class="btn primary" onclick="checkUrl()">افحص الرابط</button></div>
+<div class="hint">الفحص تعليمي مبدئي ويعمل داخل المتصفح. لا تدخل كلمات مرور أو معلومات شخصية.</div>
+<div class="result" id="result" aria-live="polite"><h3 id="resultTitle"></h3><p id="resultText"></p></div>
+</div>
+</section>
+
+<section id="tips">
+<div class="section-head"><h2>شلون تحمي نفسك؟</h2><p>خطوات بسيطة تقلّل احتمال الوقوع ضحية للتصيّد.</p></div>
+<div class="steps">
+<div class="step"><div class="num">01</div><b>تحقق من المرسل</b><p>دقّق بعنوان البريد واسم الجهة، مو الاسم الظاهر فقط.</p></div>
+<div class="step"><div class="num">02</div><b>افحص النطاق</b><p>اقرأ اسم الموقع بعناية وانتبه للأحرف الإضافية والأسماء المقلّدة.</p></div>
+<div class="step"><div class="num">03</div><b>لا تتسرّع</b><p>لا تضغط على رابط بسبب تهديد أو عرض مغرٍ أو استعجال.</p></div>
+<div class="step"><div class="num">04</div><b>فعّل الحماية</b><p>استخدم المصادقة الثنائية ومدير كلمات مرور موثوقاً.</p></div>
+</div>
+</section>
+
+<section id="quiz">
+<div class="section-head"><h2>اختبر معلوماتك</h2><p>سؤال سريع حتى تتأكد إنك تعرف علامات التصيّد.</p></div>
+<div class="quizbox"><h3>وصلتك رسالة تقول: «حسابك سيتوقف خلال 10 دقائق، اضغط هنا لتأكيد كلمة المرور». شنو التصرف الصحيح؟</h3>
+<div class="choices">
+<button class="choice" onclick="answer(false)">أضغط الرابط بسرعة حتى ما أفقد الحساب.</button>
+<button class="choice" onclick="answer(true)">ما أضغط الرابط، وأتحقق من الحساب عبر التطبيق أو الموقع الرسمي.</button>
+<button class="choice" onclick="answer(false)">أرسل كلمة المرور للمرسل حتى يتأكد.</button>
+</div><div class="feedback" id="feedback" aria-live="polite"></div></div>
+</section>
+</main>
+<footer><div class="wrap"><b style="color:#8fd0ff;direction:ltr;display:inline-block">PHISHGUARD</b> · مشروع توعوي للأمن السيبراني<br>تعلّم، تحقّق، واحمِ بياناتك.</div></footer>
+<script>
+function checkUrl(){
+ const raw=document.getElementById('url').value.trim(), box=document.getElementById('result'), title=document.getElementById('resultTitle'), desc=document.getElementById('resultText');
+ box.className='result show';
+ if(!raw){box.classList.add('warn');title.textContent='أدخل رابطاً أولاً';desc.textContent='اكتب عنوان موقع حتى نعرض المؤشرات التعليمية.';return}
+ let u;try{u=new URL(raw.includes('://')?raw:'https://'+raw)}catch(e){box.classList.add('warn');title.textContent='صيغة الرابط غير واضحة';desc.textContent='تحقق من كتابة الرابط بصورة صحيحة.';return}
+ const host=u.hostname.toLowerCase(), flags=[];
+ if(u.protocol!=='https:')flags.push('الرابط لا يستخدم HTTPS.');
+ if(host.includes('@'))flags.push('يحتوي اسم النطاق على علامة @.');
+ if(host.startsWith('xn--')||host.includes('.xn--'))flags.push('قد يستخدم نطاقاً دولياً يحتاج إلى تدقيق.');
+ if(/(login|verify|account|secure|update|password|bonus|free|gift)/i.test(host))flags.push('اسم النطاق يتضمن كلمات شائعة في الروابط الاحتيالية.');
+ if(host.split('.').length>4)flags.push('اسم النطاق يحتوي على مستويات فرعية كثيرة.');
+ if(/^\d{1,3}(\.\d{1,3}){3}$/.test(host))flags.push('الرابط يستخدم عنوان IP بدلاً من اسم نطاق مألوف.');
+ if(u.username||u.password)flags.push('يحتوي الرابط على بيانات قبل اسم النطاق.');
+ if(flags.length){box.classList.add('danger');title.textContent='⚠ ظهرت مؤشرات تستحق الانتباه';desc.textContent=flags.join(' ' )+' لا تفتح الرابط قبل التحقق من مصدره.'}
+ else{box.classList.add('safe');title.textContent='لم تظهر مؤشرات واضحة في الفحص المبدئي';desc.textContent='هذا لا يعني أن الرابط آمن. الفحص لا يتحقق من سمعة الموقع أو محتواه؛ افتح المواقع الحساسة بكتابة عنوانها الرسمي بنفسك.'}
+}
+function answer(correct){const f=document.getElementById('feedback');f.textContent=correct?'✓ إجابة صحيحة! تحقق دائماً من خلال التطبيق أو الموقع الرسمي.':'✕ مو هذا التصرف الآمن. لا تستخدم الرابط الموجود في الرسالة، وتحقق من الجهة عبر قناتها الرسمية.';f.style.color=correct?'#45dfae':'#ff8797'}
+document.getElementById('url').addEventListener('keydown',e=>{if(e.key==='Enter')checkUrl()});
+</script>
+</body>
+</html>
